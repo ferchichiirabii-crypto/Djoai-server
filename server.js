@@ -7,7 +7,7 @@ app.use(express.json({ limit: "1mb" }));
 
 const port = process.env.PORT || 3000;
 const apiKey = process.env.GEMINI_API_KEY;
-const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
