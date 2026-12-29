@@ -17,7 +17,7 @@ app.get("/health", (_req, res) => {
 app.post("/ask", async (req, res) => {
   try {
     const question = String(req.body?.question || "").trim();
-    const history = String(req.body?.history || "").trim();
+    const history = String(req.body?.history || "").slice(-1800).trim();
 
     if (!question) {
       return res.status(400).json({ error: "question is required" });
@@ -31,8 +31,9 @@ app.post("/ask", async (req, res) => {
 
     const prompt = `
 إنت Djo، مساعد تونسي.
-جاوب باللهجة التونسية الطبيعية، موش بالفصحى.
-استعمل تاريخ المحادثة باش تفهم السياق.
+جاوب بالتونسي الدارج الطبيعي، موش بالفصحى.
+استعمل كلمات كيف: شنوة، علاش، توّا، نجم، برشة، خاطر، وقت تكون مناسبة.
+ما تعاودش تعريف روحك.
 جاوب باختصار وبطريقة واضحة.
 
 تاريخ المحادثة:
@@ -54,7 +55,11 @@ ${question}
             {
               parts: [{ text: prompt }]
             }
-          ]
+          ],
+          generationConfig: {
+            maxOutputTokens: 180,
+            temperature: 0.6
+          }
         })
       }
     );
@@ -69,7 +74,7 @@ ${question}
 
     const answer =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "ما لقيتش جواب توا.";
+      "ما لقيتش جواب توّا.";
 
     res.json({ answer });
   } catch (error) {
