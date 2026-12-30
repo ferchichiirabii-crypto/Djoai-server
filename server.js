@@ -14,6 +14,10 @@ app.get("/health", (_req, res) => {
   res.json({ ok: true });
 });
 
+app.post("/speak", (_req, res) => {
+  res.status(501).json({ error: "speak is not implemented; use native TTS" });
+});
+
 app.post("/ask", async (req, res) => {
   try {
     const question = String(req.body?.question || "").trim();
@@ -78,7 +82,8 @@ ${question}
 
     res.json({ answer });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error("ask failed:", error);
+    res.status(500).json({ error: "internal server error" });
   }
 });
 
