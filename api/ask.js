@@ -1,3 +1,5 @@
+import { buildPrompt } from "../prompt.js";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -15,8 +17,8 @@ export default async function handler(req, res) {
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         signal: AbortSignal.timeout(30000),
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `جاوب باللهجة التونسية وباختصار. السؤال: ${question}` }] }],
-          generationConfig: { maxOutputTokens: 300 }
+          contents: [{ parts: [{ text: buildPrompt(question, String(req.body?.history || "").slice(-1800).trim()) }] }],
+          generationConfig: { maxOutputTokens: 300, temperature: 0.6 }
         })
       }
     );
